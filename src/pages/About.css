@@ -1,0 +1,142 @@
+.about-hero {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: 4rem 0 3.5rem;
+}
+
+.about-title {
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  max-width: 720px;
+  margin-bottom: 1rem;
+}
+
+.about-lead {
+  font-size: 1.08rem;
+  color: var(--color-text-muted);
+  max-width: 680px;
+}
+
+.about-mission-section {
+  padding: 3.5rem 0;
+}
+
+.about-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.about-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.about-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.about-card p {
+  color: var(--color-text-muted);
+}
+
+.about-stakeholders {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 4rem 0;
+}
+
+.about-center-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.pillar-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.pillar-icon {
+  color: var(--color-primary);
+  margin-bottom: 0.85rem;
+}
+
+.pillar-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 0.45rem;
+}
+
+.pillar-card p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.about-cta-section {
+  padding: 3.5rem 0 0;
+}
+
+.about-cta-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-cta-box h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.about-cta-box p {
+  color: var(--color-text-muted);
+}
+
+.about-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .about-mission-grid,
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}

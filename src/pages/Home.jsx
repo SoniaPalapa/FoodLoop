@@ -10,14 +10,16 @@ import {
   Utensils,
 } from 'lucide-react';
 import FoodCard from '../components/FoodCard';
-import { SAMPLE_IMPACT_STATS, sampleFoods } from '../data/sampleFoods';
+import { useFood } from '../context/FoodContext';
+import { SAMPLE_IMPACT_STATS } from '../data/sampleFoods';
 import './Home.css';
 
 function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const { foods } = useFood();
 
-  const featuredFoods = sampleFoods
+  const featuredFoods = foods
     .filter((item) => item.status === 'Available')
     .slice(0, 3);
 

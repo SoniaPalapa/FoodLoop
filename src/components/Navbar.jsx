@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Leaf, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Leaf, LogOut, Menu, PlusCircle, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
 
@@ -16,6 +16,9 @@ function Navbar() {
     closeMenu();
     navigate('/login');
   };
+
+  const dashboardPath =
+    currentUser?.role === 'Donor' ? '/donor-dashboard' : '/dashboard';
 
   return (
     <header className="navbar">
@@ -72,16 +75,41 @@ function Navbar() {
                 Browse Food
               </NavLink>
             </li>
+            {currentUser?.role === 'Donor' && (
+              <>
+                <li>
+                  <NavLink
+                    to="/donor-dashboard"
+                    className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                    onClick={closeMenu}
+                  >
+                    Dashboard
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to="/add-food"
+                    className={({ isActive }) =>
+                      `nav-link nav-link-add ${isActive ? 'active' : ''}`
+                    }
+                    onClick={closeMenu}
+                  >
+                    <PlusCircle size={15} aria-hidden="true" />
+                    <span>Add Food</span>
+                  </NavLink>
+                </li>
+              </>
+            )}
           </ul>
 
           <div className="nav-actions">
             {currentUser ? (
               <>
                 <Link
-                  to="/dashboard"
+                  to={dashboardPath}
                   className="nav-user-pill"
                   onClick={closeMenu}
-                  title="Open dashboard preview"
+                  title="Open dashboard"
                 >
                   <LayoutDashboard size={15} aria-hidden="true" />
                   <span className="nav-user-name">{currentUser.name}</span>

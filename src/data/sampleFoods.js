@@ -22,9 +22,23 @@ export const SAMPLE_IMPACT_STATS = {
   estimatedFoodSavedKg: '1,280 kg',
 };
 
+export const CATEGORY_SAMPLE_IMAGES = {
+  'Cooked Meals':
+    'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
+  'Bakery & Bread':
+    'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+  'Fresh Produce':
+    'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80',
+  'Dairy & Eggs':
+    'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80',
+  'Packaged & Pantry':
+    'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+};
+
 export const sampleFoods = [
   {
     id: 'fl-101',
+    donorId: 'sample-donor-crust',
     name: 'Artisan Sourdough & Multigrain Loaves',
     category: 'Bakery & Bread',
     quantity: '14 loaves',
@@ -41,6 +55,7 @@ export const sampleFoods = [
   },
   {
     id: 'fl-102',
+    donorId: 'demo-donor-1',
     name: 'Vegetarian Thali Meal Boxes',
     category: 'Cooked Meals',
     quantity: '25 meal boxes',
@@ -57,6 +72,7 @@ export const sampleFoods = [
   },
   {
     id: 'fl-103',
+    donorId: 'sample-donor-harvest',
     name: 'Organic Seasonal Vegetable Crate',
     category: 'Fresh Produce',
     quantity: '18 kg assorted',
@@ -73,6 +89,7 @@ export const sampleFoods = [
   },
   {
     id: 'fl-104',
+    donorId: 'sample-donor-roast',
     name: 'Assorted Croissants & Muffins Box',
     category: 'Bakery & Bread',
     quantity: '30 pieces',
@@ -89,6 +106,7 @@ export const sampleFoods = [
   },
   {
     id: 'fl-105',
+    donorId: 'sample-donor-ananya',
     name: 'Packaged Basmati Rice & Toor Dal',
     category: 'Packaged & Pantry',
     quantity: '20 kg (10 packs)',
@@ -105,6 +123,7 @@ export const sampleFoods = [
   },
   {
     id: 'fl-106',
+    donorId: 'sample-donor-daily',
     name: 'Fresh Fruit Basket (Bananas & Apples)',
     category: 'Fresh Produce',
     quantity: '12 kg',
@@ -121,6 +140,7 @@ export const sampleFoods = [
   },
   {
     id: 'fl-107',
+    donorId: 'sample-donor-dairy',
     name: 'Chilled Milk Cartons & Fresh Paneer',
     category: 'Dairy & Eggs',
     quantity: '16 packs',
@@ -137,6 +157,7 @@ export const sampleFoods = [
   },
   {
     id: 'fl-108',
+    donorId: 'sample-donor-dakshin',
     name: 'Idli & Sambar Breakfast Packs',
     category: 'Cooked Meals',
     quantity: '40 servings',
@@ -150,6 +171,40 @@ export const sampleFoods = [
       'Surplus freshly steamed idlis with hot sambar and coconut chutney packed in sealed containers from a morning event.',
     image:
       'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'fl-109',
+    donorId: 'demo-donor-1',
+    name: 'Herbed Focaccia & Lentil Soup Bowls',
+    category: 'Cooked Meals',
+    quantity: '12 meal combos',
+    location: 'Koramangala, Bengaluru',
+    availableUntil: 'Today, 7:00 PM',
+    status: 'Claimed',
+    donorName: 'GreenLeaf Kitchen',
+    donorType: 'Restaurant',
+    allergens: 'Gluten, Garlic',
+    description:
+      'Warm roasted lentil soup paired with rosemary focaccia slices packed from afternoon café service.',
+    image:
+      'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'fl-110',
+    donorId: 'demo-donor-1',
+    name: 'Vegetable Pulao & Raita Catering Trays',
+    category: 'Cooked Meals',
+    quantity: '35 servings',
+    location: 'Koramangala, Bengaluru',
+    availableUntil: 'Yesterday, 8:00 PM',
+    status: 'Collected',
+    donorName: 'GreenLeaf Kitchen',
+    donorType: 'Restaurant',
+    allergens: 'Dairy (Yogurt), Cashews',
+    description:
+      'Untouched catering trays from an evening workshop, safely collected by a local shelter volunteer.',
+    image:
+      'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
   },
 ];
 

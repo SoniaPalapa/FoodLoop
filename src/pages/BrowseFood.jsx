@@ -2,15 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Filter, PackageX, RotateCcw, Search } from 'lucide-react';
 import FoodCard from '../components/FoodCard';
-import {
-  FOOD_CATEGORIES,
-  FOOD_STATUSES,
-  SAMPLE_LOCATIONS,
-  sampleFoods,
-} from '../data/sampleFoods';
+import { useFood } from '../context/FoodContext';
+import { FOOD_CATEGORIES, FOOD_STATUSES } from '../data/sampleFoods';
 import './BrowseFood.css';
 
 function BrowseFood() {
+  const { foods, locations } = useFood();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
 
@@ -49,7 +46,7 @@ function BrowseFood() {
   const filteredFoods = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
 
-    return sampleFoods.filter((food) => {
+    return foods.filter((food) => {
       const matchesSearch =
         !query ||
         food.name.toLowerCase().includes(query) ||
@@ -67,7 +64,7 @@ function BrowseFood() {
 
       return matchesSearch && matchesCategory && matchesLocation && matchesStatus;
     });
-  }, [searchTerm, selectedCategory, selectedLocation, selectedStatus]);
+  }, [foods, searchTerm, selectedCategory, selectedLocation, selectedStatus]);
 
   return (
     <div className="browse-page">
@@ -76,7 +73,7 @@ function BrowseFood() {
           <span className="section-eyebrow">Community Food Directory</span>
           <h1 className="browse-title">Browse Surplus Food</h1>
           <p className="browse-subtitle">
-            Search and filter sample food listings by name, category, neighborhood, or availability
+            Search and filter food listings by name, category, neighborhood, or availability
             status.
           </p>
         </div>
@@ -141,7 +138,7 @@ function BrowseFood() {
                 onChange={(e) => setSelectedLocation(e.target.value)}
               >
                 <option value="All">All Locations</option>
-                {SAMPLE_LOCATIONS.map((location) => (
+                {locations.map((location) => (
                   <option key={location} value={location}>
                     {location}
                   </option>
@@ -171,7 +168,7 @@ function BrowseFood() {
         <div className="browse-results-bar">
           <p>
             Showing <strong>{filteredFoods.length}</strong> of{' '}
-            <strong>{sampleFoods.length}</strong> sample listings
+            <strong>{foods.length}</strong> listings
           </p>
         </div>
 

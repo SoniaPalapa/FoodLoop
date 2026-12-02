@@ -1,11 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Layers } from 'lucide-react';
-import { sampleFoods } from '../data/sampleFoods';
+import { useFood } from '../context/FoodContext';
 import './PhasePlaceholder.css';
 
 function PhasePlaceholder({ title, description, phaseLabel = 'Upcoming Phase' }) {
   const { id } = useParams();
-  const matchedFood = id ? sampleFoods.find((item) => item.id === id) : null;
+  const { foods } = useFood();
+  const matchedFood = id ? foods.find((item) => item.id === id) : null;
 
   return (
     <section className="container placeholder-wrap">
